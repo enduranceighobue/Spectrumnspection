@@ -20,9 +20,9 @@ const [selectedImage, setSelectedImage] = useState(null);
         {/* Copy / Brand Objectives */}
         <div className="lg:col-span-5 z-10">
           <span className="text-spectrum-orange font-bold uppercase tracking-widest text-xs block mb-3">
-            Oil & Gas Industry Leader
+          The oil and gas industry's trusted partner!
           </span>
-          <h1 className="text-4xl lg:text-5xl font-extrabold text-spectrum-dark leading-tight mb-6">
+          <h1 className="text-4xl lg:text-5xl font-extrabold text-sp leading-tight mb-6 bg-gradient-to-r from-[#204171] via-[#ff9311] to-[#221918] bg-clip-text text-transparent">
             Precision Inspection, <br />
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-spectrum-orange to-amber-600">
               Uncompromised Safety.
@@ -35,7 +35,7 @@ const [selectedImage, setSelectedImage] = useState(null);
             <a href="#services" className="bg-spectrum-orange text-white px-6 py-3 rounded-md font-bold hover:shadow-lg hover:shadow-orange-200 transition-all">
               Our Services
             </a>
-            <a href="#about" className="bg-white text-spectrum-dark border border-gray-200 px-6 py-3 rounded-md font-bold hover:bg-gray-50 transition-all">
+            <a href="/about-us" className="bg-white text-spectrum-dark border border-gray-200 px-6 py-3 rounded-md font-bold hover:bg-gray-50 transition-all">
               Core Mission
             </a>
           </div>

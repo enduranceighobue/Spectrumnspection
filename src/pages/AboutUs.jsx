@@ -1,160 +1,224 @@
-import React from 'react';
-import { 
-  BeakerIcon, 
-  ShieldCheckIcon, 
-  ScaleIcon, 
-  ClipboardDocumentCheckIcon, 
-  AcademicCapIcon, 
-  WrenchScrewdriverIcon 
-} from '@heroicons/react/24/outline'; // Optional: npm install @heroicons/react
+import React, { useState, useEffect } from 'react';
+import { Search, Globe } from 'lucide-react';
+import { FaFacebookF, FaTwitter, FaLinkedinIn } from 'react-icons/fa';
+import { Footer } from '../components/Footer';
+import { useNavigate } from "react-router-dom";
+
 
 export default function AboutUs() {
-  // Organized the scattered words from your image into logical, high-end capabilities
-  const capabilities = [
-    {
-      title: "Petroleum & Product Analysis",
-      description: "State-of-the-art laboratory testing, product analysis, and advanced sample retention services.",
-      icon: BeakerIcon,
-    },
-    {
-      title: "Cargo & Marine Superintendence",
-      description: "Comprehensive cargo superintendence, including vessel draft surveys and meticulous bunker surveys.",
-      icon: ShieldCheckIcon,
-    },
-    {
-      title: "Calibration & Pressure Testing",
-      description: "Precision calibration, pressure testing, and specialized equipment supply and installation.",
-      icon: WrenchScrewdriverIcon,
-    },
-    {
-      title: "Stock Monitoring & Logistics",
-      description: "Rigorous stock monitoring, trucking supervision, and accurate tank dipping measurements.",
-      icon: ScaleIcon,
-    },
-    {
-      title: "Demurrage & Investigations",
-      description: "Expert demurrage investigations and general product sampling to protect your financial interests.",
-      icon: ClipboardDocumentCheckIcon,
-    },
-    {
-      title: "Technical Training Services",
-      description: "Industry-standard training programs built around continuous operational improvement.",
-      icon: AcademicCapIcon,
-    },
-  ];
+    const [isOpen, setIsOpen] = useState(false)
+    const [searchTerm, setSearchTerm] = useState("");
 
-  return (
-    <div className="bg-slate-50 text-slate-800 min-h-screen font-sans antialiased">
-      
-      {/* 1. HERO SECTION */}
-      <section className="relative bg-gradient-to-r lg:bg-gradient-to-b from-blue-900 via-indigo-950 to-slate-900 text-white py-24 px-6 md:px-12 text-center overflow-hidden">
-        {/* Subtle decorative background element */}
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,_var(--tw-gradient-stops))] from-blue-700/20 via-transparent to-transparent opacity-50"></div>
-        
-        <div className="max-w-4xl mx-auto relative z-10">
-          <span className="text-blue-400 font-semibold tracking-wider uppercase text-sm">Spectrum Inspection Services Limited</span>
-          <h1 className="text-4xl md:text-5xl lg:text-6xl font-extrabold tracking-tight mt-3 mb-6 bg-gradient-to-r from-white via-slate-200 to-slate-400 bg-clip-text text-transparent">
-            Committed to Continual Improvement
-          </h1>
-          <p className="text-lg md:text-xl text-slate-300 max-w-2xl mx-auto leading-relaxed">
-            Delivering world-class inspection, testing, and verification services to the global energy and petroleum sectors with unwavering precision.
-          </p>
-        </div>
-      </section>
+    const services = [
+        { text: 'Petroleum Testing Equipment Supply/Installation', id: 'petroleum-testing', pos: 'top-[15%] left-[13%] max-w-[220px]', color: 'text-red-600' },
+        { text: 'Demurrage Investigations', id: 'demurrage-investigations', pos: 'top-[35%] left-[15%] max-w-[150px]', color: 'text-orange-600 font-medium text-sm' },
+        { text: 'Vessels Draft Survey', id: 'vessels-draft-survey', pos: 'bottom-[42%] left-[12%] max-w-[120px]', color: 'text-pink-600 font-bold' },
+        { text: 'Cargo Superintendence', id: 'cargo-superintendence', pos: 'bottom-[24%] left-[3%] max-w-[150px]', color: 'text-slate-900 font-black text-lg' },
+        { text: 'Calibration & Pressure Testing', id: 'calibration-pressure-testing', pos: 'bottom-[69%] left-[20%] max-w-[150px]', color: 'text-blue-700 font-bold text-sm' },
+        { text: 'General Product Sampling', id: 'general-product-sampling', pos: 'bottom-[25%] left-[16%] max-w-[120px]', color: 'text-indigo-800 font-bold' },
+        { text: 'Training', id: 'training', pos: 'top-[15%] right-[12%]', color: 'text-green-700 font-bold text-lg' },
+        { text: 'Tank Dipping', id: 'tank-dipping', pos: 'top-[25%] right-[18%] max-w-[100px]', color: 'text-pink-600 font-black text-lg' },
+        { text: 'Petroleum/ Petroleum Product Analysis', id: 'petroleum-product-analysis', pos: 'top-[38%] right-[10%] max-w-[180px]', color: 'text-purple-700 font-medium' },
+        { text: 'Bunker Surveys', id: 'bunker-surveys', pos: 'top-[50%] right-[4%] max-w-[100px]', color: 'text-amber-800 font-black text-lg' },
+        { text: 'Sample Retention', id: 'sample-retention', pos: 'bottom-[30%] right-[18%] max-w-[120px]', color: 'text-purple-600' },
+        { text: 'Stock Monitory and Trucking Supervision', id: 'stock-monitoring-trucking-supervision', pos: 'bottom-[32%] right-[5%] max-w-[180px]', color: 'text-rose-400 font-semibold text-lg' },
+    ];
 
-      {/* 2. OUR STORY & LIVE MISSION */}
-      <section className="max-w-7xl mx-auto py-20 px-6 md:px-12 grid md:grid-cols-2 gap-12 items-center">
-        <div className="space-y-6">
-          <div className="w-12 h-1 bg-blue-600 rounded"></div>
-          <h2 className="text-3xl font-bold text-slate-900 tracking-tight">
-            Setting the Benchmark for Global Inspection Standards
-          </h2>
-          <p className="text-slate-600 leading-relaxed">
-            At Spectrum Inspection Services Limited, we understand that accuracy isn't just a metric—it's the core foundation of your operations. Our expert inspectors and lab technicians operate with uncompromising integrity to ensure your cargo, equipment, and products meet strict regulatory compliance.
-          </p>
-          <p className="text-slate-600 leading-relaxed">
-            From the initial sample retention to heavy marine vessel draft surveys, we deploy modern methodology and technical expertise to safeguard your assets and mitigate downstream risk.
-          </p>
-        </div>
-        
-        {/* Sleek replacement for the old lab picture */}
-        <div className="relative group overflow-hidden rounded-2xl shadow-xl bg-slate-900 aspect-video md:aspect-square lg:aspect-video">
-          <img 
-            src="https://images.unsplash.com/photo-1576086213369-97a306d36557?auto=format&fit=crop&w=800&q=80" 
-            alt="Modern Laboratory Inspection" 
-            className="w-full h-full object-cover object-center opacity-85 group-hover:scale-105 transition-transform duration-700 ease-out"
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent"></div>
-          <div className="absolute bottom-6 left-6 right-6 text-white">
-            <p className="text-xs uppercase tracking-widest text-blue-400 font-medium mb-1">Operational Excellence</p>
-            <p className="text-lg font-semibold">ISO Compliant Facilities & Certified Specialists</p>
-          </div>
-        </div>
-      </section>
+    const navigate = useNavigate();
 
-      {/* 3. CAPABILITIES GRID (Replaces the messy word cloud) */}
-      <section className="bg-white py-20 border-t border-b border-slate-100">
-        <div className="max-w-7xl mx-auto px-6 md:px-12">
-          <div className="text-center max-w-2xl mx-auto mb-16">
-            <h2 className="text-3xl font-bold text-slate-900 tracking-tight">Our Core Capabilities</h2>
-            <p className="text-slate-500 mt-3">
-              Comprehensive technical inspection and verification structures built around absolute accuracy.
-            </p>
-          </div>
+    const images = [
+        '/labb.jpg',
+        '/labSpectrum.jpg',
+        '/Lab2.jpg',
+    ];
 
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
-            {capabilities.map((item, index) => {
-              const Icon = item.icon;
-              return (
-                <div 
-                  key={index}
-                  className="p-8 rounded-xl bg-slate-50 border border-slate-200/60 hover:bg-white hover:border-blue-500 hover:shadow-xl hover:shadow-blue-900/[0.04] transition-all duration-300 group flex flex-col justify-between"
-                >
-                  <div>
-                    <div className="w-12 h-12 rounded-lg bg-blue-50 group-hover:bg-blue-600 text-blue-600 group-hover:text-white flex items-center justify-center mb-6 transition-colors duration-300">
-                      {Icon ? <Icon className="w-6 h-6" /> : <span className="font-bold">✓</span>}
+    const [currentImage, setCurrentImage] = useState(0);
+
+    const handleSearch = (e) => {
+        if (e.key !== "Enter") return;
+
+        const match = services.find((service) =>
+            service.text
+                .toLowerCase()
+                .includes(searchTerm.toLowerCase())
+        );
+
+        if (match) {
+            navigate("/services", {
+                state: {
+                    serviceId: match.id,
+                },
+            });
+        } else {
+            alert("No matching service found");
+        }
+    };
+
+    useEffect(() => {
+        const interval = setInterval(() => {
+            setCurrentImage((prev) => (prev + 1) % images.length);
+        }, 3000); // changes every 3 seconds
+
+        return () => clearInterval(interval);
+    }, []);
+
+    return (
+        <>
+            <div className="min-h-screen bg-[#fafafa] flex flex-col font-sans overflow-x-hidden">
+                {/* --- HEADER --- */}
+                <header className="bg-[#fafafa] px-8 py-3 flex flex-col md:flex-row justify-between items-center  shadow-sm">
+                    {/* Logo Placement */}
+                    <div className="flex items-center space-x-2 mb-4 md:mb-0">
+                        <div className="relative flex flex-col items-center px-6 py-2  rounded-md bg-[#fafafa]">
+                            <div className="relative">
+                                <input
+                                    type="text"
+                                    placeholder="Search"
+                                    value={searchTerm}
+                                    onChange={(e) => setSearchTerm(e.target.value)}
+                                    onKeyDown={handleSearch}
+                                    className="bg-white px-3 py-1 pr-8 text-sm w-48 focus:outline-none"
+                                />
+                                <Search className="absolute right-2 top-1.5 w-4 h-4 text-gray-400 cursor-pointer" />
+                            </div>
+
+                            <div className="absolute inset-0 border-t-2 bg-[#fafafa] border-r-2 border-red-600 rounded-full pointer-events-none opacity-40 scale-105"></div>
+                        </div>
                     </div>
-                    <h3 className="text-xl font-bold text-slate-900 group-hover:text-blue-600 transition-colors duration-300">
-                      {item.title}
-                    </h3>
-                    <p className="text-slate-600 mt-3 text-sm leading-relaxed">
-                      {item.description}
-                    </p>
-                  </div>
-                  
-                  {/* Subtle link cue replacing the old explode effect */}
-                  <div className="mt-6 flex items-center text-sm font-semibold text-blue-600 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                    Learn more <span className="ml-1 transform group-hover:translate-x-1 transition-transform">→</span>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-        </div>
-      </section>
 
-      {/* 4. TRUST STRIP / STATS */}
-      <section className="max-w-7xl mx-auto py-16 px-6 md:px-12 text-center">
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-8 bg-gradient-to-r from-blue-900 to-indigo-950 rounded-2xl p-10 text-white shadow-lg">
-          <div>
-            <div className="text-3xl md:text-4xl font-extrabold text-blue-400">99.9%</div>
-            <div className="text-xs uppercase tracking-wider text-slate-400 mt-1">Accuracy Rating</div>
-          </div>
-          <div>
-            <div className="text-3xl md:text-4xl font-extrabold text-blue-400">24/7</div>
-            <div className="text-xs uppercase tracking-wider text-slate-400 mt-1">Superintendence</div>
-          </div>
-          <div>
-            <div className="text-3xl md:text-4xl font-extrabold text-blue-400">100%</div>
-            <div className="text-xs uppercase tracking-wider text-slate-400 mt-1">ISO Aligned</div>
-          </div>
-          <div>
-            <div className="text-3xl md:text-4xl font-extrabold text-blue-400">10+</div>
-            <div className="text-xs uppercase tracking-wider text-slate-400 mt-1">Years Excellence</div>
-          </div>
-        </div>
-      </section>
+                    {/* Quicklinks, Search & Socials */}
+                    <div className="flex flex-col items-end space-y-2 w-full md:w-auto">
 
-    </div>
-  );
+
+                        <div className="flex items-center space-x-4">
+
+                            {/* Social Icons */}
+                            <div className="flex items-center space-x-2 text-gray-400 gap-4">
+                                <a href="https://www.facebook.com/people/Spectrum-Inspection-Services/100055085177359/#" target="_blank" rel="noopener noreferrer">
+                                    <FaFacebookF className="w-4 h-4 hover:text-blue-600 cursor-pointer" />
+                                </a>
+                                <a href="http://www.twitter.com/spectruminspections" target="_blank" rel="noopener noreferrer">
+                                    <FaTwitter className="w-4 h-4 hover:text-blue-400 cursor-pointer" />
+                                </a>
+                                <a href="http://www.linkedin.com/in/spectrum-inspection-services" target="_blank" rel="noopener noreferrer">
+                                    <FaLinkedinIn className="w-4 h-4 hover:text-blue-700 cursor-pointer" />
+                                </a>
+                                {/* <span className="text-sm font-bold hover:text-orange-500 cursor-pointer">Bē</span>
+                                <Globe className="w-4 h-4 hover:text-green-600 cursor-pointer" />
+                                <span className="text-sm font-bold hover:text-blue-400 cursor-pointer">S</span> */}
+                            </div>
+                        </div>
+                    </div>
+                </header>
+
+                {/* --- MAIN HERO BODY --- */}
+                <main className="flex-1 relative w-full max-w-7xl mx-auto flex flex-col items-center px-4 ">
+
+                    {/* Company Title Header */}
+
+                    <div className="text-center mt-4">
+                        <h1 className="bg-gradient-to-r from-[#204171] via-[#ff9311] to-[#221918] bg-clip-text text-transparent text-2xl md:text-4xl font-extrabold tracking-wide">
+                            Spectrum Inspection Services Limited
+                        </h1>
+
+                        <p className="text-slate-700 italic mt-3 text-lg md:text-xl font-serif">
+                            We are committed to continual improvement
+                        </p>
+
+                        <div className="mt-6 flex flex-col items-center">
+                            <span className="text-[#204171] font-semibold uppercase tracking-[0.2em] text-sm">
+                                Who We Are
+                            </span>
+
+                            <div className="mt-2 h-1 w-24 rounded-full bg-gradient-to-r from-[#204171] via-[#ff9311] to-[#221918]" />
+                        </div>
+                    </div>
+                    {/* Dynamic Interactive Display Frame */}
+                    <div className="relative w-full max-w-7xl h-[650px] flex justify-center items-center">
+                        {/* Central Image Container */}
+
+
+
+                        <div
+                            className={`
+                                    bg-amber-100
+                                    shadow-2xl
+                                     border-4 border-white
+                                     overflow-hidden
+                                     transition-all duration-700 ease-in-out
+                                     ${isOpen
+                                    ? 'w-[450px] h-[280px]'
+                                    : 'w-[800px] h-[500px]'
+                                }
+                                        `}
+                        >
+                            <div className="" />
+
+                            <img
+                                src={images[currentImage]}
+                                alt="Spectrum Inspection Services"
+                                className={`
+                                 w-full
+                                h-full
+                                object-cover
+                                transition-all
+                                duration-700
+                                ${isOpen ? 'scale-100' : 'scale-110'}
+                            `}
+                            />
+
+                            <div
+                                className={`absolute inset-0 bg-black/10 transition-opacity duration-300 ${isOpen ? 'opacity-0' : 'opacity-20'
+                                    }`}
+                            />
+                        </div>
+
+                        {/* Interactive "Enter" Overlay Button */}
+                        <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-30">
+                            <button
+                                onClick={() => setIsOpen(!isOpen)}
+                                className={`w-28 h-28 rounded-full bg-slate-100/90 hover:bg-white text-blue-900 text-xl font-bold border-4 border-slate-300/40 shadow-xl flex items-center justify-center tracking-wide transition-all duration-300 active:scale-95 ${isOpen ? 'ring-4 ring-cyan-500 bg-white scale-105' : ''
+                                    }`}
+                            >
+                                {isOpen ? 'Close' : 'Enter'}
+                            </button>
+                        </div>
+
+                        {/* --- FLOATING TEXT LINKS (POP OUT EFFECT) --- */}
+                        {services.map((service, index) => (
+                            <div
+                                key={index}
+                                onClick={() =>
+                                    navigate("/services", {
+                                        state: {
+                                            serviceId: service.id,
+                                        },
+                                    })
+                                }
+                                className={`absolute hidden lg:block text-center cursor-pointer transition-all duration-500 ease-out transform ${service.pos} ${service.color} ${isOpen
+                                    ? "opacity-100 scale-100 translate-y-0 filter blur-0 pointer-events-auto"
+                                    : "opacity-0 scale-50 -translate-y-4 filter blur-sm pointer-events-none"
+                                    } hover:underline hover:scale-105`}
+                                style={{ transitionDelay: `${index * 40}ms` }}
+                            >
+                                {service.text}
+                            </div>
+                        ))}
+
+                    </div>
+
+                    {/* Fallback Layout: Show features as grid on mobile screens when active */}
+                    onClick={() =>
+                        navigate("/services", {
+                            state: {
+                                serviceId: service.id,
+                            },
+                        })
+                    }
+
+                </main>
+            </div>
+            <Footer />
+        </>
+    );
 }
