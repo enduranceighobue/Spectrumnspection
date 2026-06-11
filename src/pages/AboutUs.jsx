@@ -137,8 +137,6 @@ export default function AboutUs() {
                     <div className="relative w-full max-w-7xl h-[650px] flex justify-center items-center">
                         {/* Central Image Container */}
 
-
-
                         <div
                             className={`
                                     bg-amber-100
@@ -152,7 +150,7 @@ export default function AboutUs() {
                                 }
                                         `}
                         >
-                            <div className="" />
+                            <div/>
 
                             <img
                                 src={images[currentImage]}
@@ -206,15 +204,6 @@ export default function AboutUs() {
                         ))}
 
                     </div>
-
-                    {/* Fallback Layout: Show features as grid on mobile screens when active */}
-                    onClick={() =>
-                        navigate("/services", {
-                            state: {
-                                serviceId: service.id,
-                            },
-                        })
-                    }
 
                 </main>
             </div>

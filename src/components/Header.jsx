@@ -22,7 +22,7 @@ export default function Header() {
           <Link to="/about-us" className=" hover:shadow-md shadow-gray-200 hover:text-spectrum-orange transition-colors">About Us</Link>
           <Link to="/services" className=" hover:shadow-md shadow-gray-200 hover:text-spectrum-orange transition-colors">Services</Link>
           <Link to="/clients" className=" hover:shadow-md shadow-gray-200 hover:text-spectrum-orange transition-colors">Our Clients</Link>
-          <Link to="/contact-us" className=" bg-[#221918] px-4 py-2 shadow-md shadow-gray-200 rounded-md hover:text-white text-white hover:bg-[#204171] transition-colors">Contact Us</Link>
+          <Link to="/contact" className=" bg-[#221918] px-4 py-2 shadow-md shadow-gray-200 rounded-md hover:text-white text-white hover:bg-[#204171] transition-colors">Contact Us</Link>
         </div>
       </div>
     </nav>
