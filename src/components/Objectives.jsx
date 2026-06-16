@@ -6,6 +6,8 @@ import {
   HelpCircle,
 } from "lucide-react";
 
+import  SustainabilitySection  from "./SustainabilitySection";
+
 export function Objectives() {
   const points = [
     {
@@ -36,18 +38,22 @@ export function Objectives() {
   ];
 
   return (
+    <>
     <section
       id="services"
       className="relative py-24 overflow-hidden bg-gradient-to-b from-white to-spectrum-slate"
     >
       <div className="max-w-7xl mx-auto mb-16 px-6 text-center">
-        <span className="text-spectrum-orange font-bold text-xs uppercase tracking-[0.3em]">
-          Commitment
-        </span>
+         <div className="mt-6 flex flex-col items-center">
+                            <span className="text-[#204171] font-semibold uppercase tracking-[0.2em] text-sm">
+                                What We Are
+                            </span>
 
+                            <div className="mt-2 h-1 w-24 rounded-full bg-gradient-to-r from-[#204171] via-[#ff9311] to-[#221918]" />
         <h2 className="text-4xl font-extrabold text-spectrum-dark mt-3">
-          Business Objectives
+          Comprehensive Services
         </h2>
+        </div>
 
         <p className="text-gray-500 mt-4 max-w-2xl mx-auto">
           Delivering world-class inspection, calibration, environmental and
@@ -82,5 +88,7 @@ export function Objectives() {
         </div>
       </div>
     </section>
+    <SustainabilitySection />
+    </>
   );
 }

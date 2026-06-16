@@ -1,5 +1,7 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Mail, Phone, MapPin, Send, User, FileText } from 'lucide-react';
+import { Footer } from "../components/Footer";
+import Nav from "../components/Nav";
 
 export default function Contact() {
   const [formData, setFormData] = useState({
@@ -10,6 +12,10 @@ export default function Contact() {
     message: ''
   });
 
+  useEffect(() => {
+  window.scrollTo(0, 0);
+}, []);
+
   const handleSubmit = (e) => {
     e.preventDefault();
     // Handle form logic here
@@ -17,8 +23,9 @@ export default function Contact() {
   };
 
   return (
-    <div className="min-h-screen bg-[#F4F5F7] text-[#222222] font-sans antialiased">
-      
+    <>
+    <div className="min-h-screen bg-[#F4F5F7] mt-25 text-[#222222] font-sans antialiased">
+      <Nav />
       {/* Navigation Breadcrumb */}
       <div className="bg-white border-b border-gray-200">
         <div className="max-w-7xl mx-auto px-6 py-4 flex items-center space-x-2 text-xs uppercase tracking-wider text-gray-400">
@@ -196,5 +203,7 @@ export default function Contact() {
         </div>
       </main>
     </div>
+    <Footer />
+    </>
   );
 }

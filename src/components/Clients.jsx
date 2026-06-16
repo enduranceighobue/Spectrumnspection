@@ -1,6 +1,4 @@
 
-import Counter from "../components/Counter";
-
 
 export function Clients() {
     const logos = [
@@ -58,39 +56,6 @@ export function Clients() {
 
                     <div className="absolute left-0 top-0 h-full w-32 bg-gradient-to-r from-black to-transparent pointer-events-none" />
                     <div className="absolute right-0 top-0 h-full w-32 bg-gradient-to-l from-black to-transparent pointer-events-none" />
-                </div>
-
-                {/* Trust Metrics */}
-                <div className="grid grid-cols-2 md:grid-cols-4 gap-8 mt-20">
-                    <div className="text-center">
-                        <h3 className="text-2xl font-extrabold text-[#ff9311]">
-                            <Counter end={15} suffix="+" />
-                        </h3>
-                        <p className="text-slate-400 mt-2">Years Experience</p>
-                    </div>
-
-                    <div className="text-center">
-                        <h3 className="text-2xl font-extrabold text-[#ff9311]">
-                            <Counter end={1000} suffix="+" />
-                        </h3>
-                        <p className="text-slate-400 mt-2">Projects Delivered</p>
-                    </div>
-
-                    <div className="text-center">
-                        <h3 className="text-2xl font-extrabold text-[#ff9311]">
-                            <Counter end={24} suffix="/7" />
-                        </h3>
-                        <p className="text-slate-400 mt-2">Client Support</p>
-                    </div>
-
-                    <div className="text-center">
-                        <h3 className="text-2xl font-extrabold text-[#ff9311]">
-                            <Counter end={100} suffix="%" />
-                        </h3>
-                        <p className="text-slate-400 mt-2">
-                            Standards Compliance
-                        </p>
-                    </div>
                 </div>
             </div>
         </section>
